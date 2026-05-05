@@ -1,0 +1,31 @@
+@startuml
+title Sequence - Post Review (POST /reviews)
+
+actor Client
+participant "Client UI" as UI
+participant "ReviewController" as C
+participant "ClientService" as CS
+participant "ReviewService" as RS
+database "DB" as DB
+participant "HttpSession" as Session
+
+Client -> UI: submit rating + text
+UI -> C: POST /reviews (idFilm, rating, textReview)
+
+C -> Session: getAttribute("user")
+alt not logged in
+  C --> UI: redirect:/login
+else logged in
+  C -> CS: getClientIdByAccountId(idAccount)
+  CS -> DB: SELECT id_client WHERE id_account=?
+  DB --> CS: idClient
+  CS --> C: idClient
+
+  C -> RS: addOrUpdateReview(idClient, idFilm, rating, textReview)
+  RS -> DB: INSERT or UPDATE review
+  DB --> RS: ok
+  RS --> C: ok
+
+  C --> UI: redirect:Referer (or /movies)
+end
+@enduml

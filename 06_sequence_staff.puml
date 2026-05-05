@@ -1,0 +1,35 @@
+@startuml
+title Sequence - Manage Movies (Staff)
+
+actor Staff
+participant "Staff UI" as UI
+participant "MovieController" as C
+participant "MovieService" as S
+participant "MovieDAO" as DAO
+database "DB" as DB
+
+alt Add Movie
+  Staff -> UI: fill form\nclick Save
+  UI -> C: POST /movies (movieDTO)
+  C -> S: addMovie(movieDTO)
+  S -> DAO: insert(movie)
+  DAO -> DB: INSERT movie
+  DB --> DAO: ok + id
+  DAO --> S: id
+  S --> C: success
+  C --> UI: 201 Created
+  UI --> Staff: show success
+else Delete Movie
+  Staff -> UI: select movie\nclick Delete
+  UI -> C: DELETE /movies/{id}
+  C -> S: deleteMovie(id)
+  S -> DAO: deleteById(id)
+  DAO -> DB: DELETE FROM movie WHERE id=?
+  DB --> DAO: ok
+  DAO --> S: ok
+  S --> C: success
+  C --> UI: 200 OK
+  UI --> Staff: refresh list
+end
+
+@enduml

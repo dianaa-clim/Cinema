@@ -1,0 +1,40 @@
+@startuml
+title Activity - Manage Movies (Staff)
+
+start
+:Staff opens Manage Movies page;
+
+if (Authenticated as Staff/Admin?) then (yes)
+
+  if (Action?) then (Add)
+    :Open Add Movie form;
+    :Fill movie fields;
+    :Click Save;
+
+    if (Input valid?) then (yes)
+      :Send add-movie request;
+      :Movie saved;
+      :Show success message;
+      stop
+    else (no)
+      :Show validation errors;
+      stop
+    endif
+
+  else (Delete)
+    :Select movie;
+    :Click Delete;
+    :Confirm delete;
+
+    :Send delete-movie request;
+    :Movie deleted;
+    :Refresh movies list;
+    stop
+  endif
+
+else (no)
+  :Redirect to Login;
+  stop
+endif
+
+@enduml

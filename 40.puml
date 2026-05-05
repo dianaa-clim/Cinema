@@ -1,0 +1,22 @@
+@startuml
+title Activity - Register (RegisterController)
+
+start
+:Open /register page;
+:Enter username, password,\nconfirmPassword;
+:Click Register;
+
+if (Any field blank?) then (yes)
+  :Show error "Toate câmpurile sunt obligatorii.";
+  stop
+endif
+
+if (Passwords match?) then (no)
+  :Show error "Parolele nu coincid.";
+  stop
+endif
+
+:Call AccountService.register(username, password);
+:Redirect to /login;
+stop
+@enduml

@@ -1,0 +1,46 @@
+@startuml
+title Sequence - Staff Manage Shows (/staff/shows)
+
+actor Staff
+participant "Staff UI" as UI
+participant "StaffShowsController" as C
+participant "ShowService" as SS
+participant "MovieService" as MS
+database "DB" as DB
+
+== List ==
+Staff -> UI: open /staff/shows
+UI -> C: GET /staff/shows
+C -> SS: findAll()
+SS -> DB: SELECT shows
+DB --> SS: List<Show>
+SS --> C: shows
+C --> UI: render staff/shows (shows)
+
+== Add (Form + Save) ==
+Staff -> UI: click Add New
+UI -> C: GET /staff/shows/new
+C -> MS: findAll()
+MS -> DB: SELECT films
+DB --> MS: List<Movie>
+MS --> C: movies
+C --> UI: render staff/show_new (empty Show + movies dropdown)
+
+Staff -> UI: fill show (movieId, date, time, ...)\nclick Save
+UI -> C: POST /staff/shows/new (Show)
+C -> SS: addShow(show)
+SS -> DB: INSERT show
+DB --> SS: ok
+SS --> C: ok
+C --> UI: redirect:/staff/shows
+
+== Delete ==
+Staff -> UI: click Delete show
+UI -> C: POST /staff/shows/{id}/delete
+C -> SS: deleteShow(id)
+SS -> DB: DELETE show WHERE id=?
+DB --> SS: ok
+SS --> C: ok
+C --> UI: redirect:/staff/shows
+
+@enduml

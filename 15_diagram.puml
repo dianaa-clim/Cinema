@@ -1,0 +1,23 @@
+@startuml
+title Sequence - Movies list + filters (MovieController)
+
+actor Client
+participant "Client UI" as UI
+participant "MovieController" as C
+participant "MovieService" as S
+database "DB" as DB
+
+Client -> UI: open /movies\n(optional: date/search/genre)
+UI -> C: GET /movies?date=...&search=...&genre=...
+C -> S: findFiltered(search, genre)
+S -> DB: SELECT films with filters
+DB --> S: List<Movie>
+S --> C: List<Movie>
+
+C -> S: getAllGenres()
+S -> DB: SELECT DISTINCT genre FROM film
+DB --> S: List<String>
+S --> C: genres
+
+C --> UI: render movies.html\n(movies, genres, selectedDate, search, genre)
+@enduml

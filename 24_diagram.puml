@@ -1,0 +1,36 @@
+@startuml
+title Activity - Book Seats
+
+start
+:Open movie details;
+:Choose showtime;
+:Open booking page (seat map);
+:Select seats;
+:Confirm;
+
+if (Logged in?) then (no)
+  :Redirect to /login;
+  stop
+endif
+
+if (movieScheduleId exists?) then (no)
+  :Redirect back to booking (no schedule);
+  stop
+endif
+
+:Load occupied seats for schedule;
+:For each selected seat;
+if (Seat already taken?) then (yes)
+  :Mark taken=true;
+else (no)
+  :Save reservation row in DB;
+endif
+
+
+if (At least one seat saved?) then (yes)
+  :Show booking_success (seats + taken flag);
+else (no)
+  :Redirect back to booking;
+endif
+stop
+@enduml

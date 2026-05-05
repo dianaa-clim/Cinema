@@ -1,0 +1,13 @@
+@startuml
+title Activity - Browse/Filter Movies (MovieController)
+
+start
+:Open /movies;
+:Optional: choose date;
+:Optional: type search text;
+:Optional: choose genre;
+:Request filtered movies;
+:Request genres list;
+:Render movies.html (movies + filters);
+stop
+@enduml

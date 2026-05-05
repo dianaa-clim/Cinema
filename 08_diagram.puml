@@ -1,0 +1,24 @@
+@startuml
+title Sequence - Login (AuthController)
+
+actor Client
+participant "Client UI" as UI
+participant "AuthController" as C
+participant "AccountDAO/Service" as S
+database "DB" as DB
+
+Client -> UI: enter username+password\nclick Login
+UI -> C: POST /login (username, password)
+C -> S: authenticate(username, password)
+S -> DB: SELECT * FROM account WHERE username=? AND password=?
+DB --> S: row / empty
+S --> C: Account / null
+
+alt success
+  C --> UI: 200 OK (role, id)
+  UI --> Client: redirect (client/staff/admin)
+else failure
+  C --> UI: 401 Unauthorized
+  UI --> Client: show error
+end
+@enduml

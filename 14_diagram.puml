@@ -1,0 +1,13 @@
+@startuml
+title Sequence - Logout (AuthController)
+
+actor User
+participant "Client UI" as UI
+participant "AuthController" as C
+participant "HttpSession" as Session
+
+User -> UI: click Logout
+UI -> C: GET /logout
+C -> Session: invalidate()
+C --> UI: redirect:/login?logout
+@enduml

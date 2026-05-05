@@ -1,0 +1,83 @@
+@startuml
+title Sequence - Confirm booking (POST /booking/confirm) - no payment
+
+actor Client
+participant "Client UI" as UI
+participant "BookingController" as C
+participant "ShowService" as SS
+participant "MovieService" as MS
+participant "ReservationDAO" as RDAO
+database "DB" as DB
+participant "HttpSession" as Session
+
+Client -> UI: select seats\nclick Confirm
+UI -> C: POST /booking/confirm\n(showId, movieScheduleId, seats[])
+
+C -> Session: getAttribute("user")
+alt not logged in
+  C --> UI: redirect:/login
+else logged in
+  alt seats null or empty
+    C --> UI: redirect:/booking?showId=...
+  else ok
+    alt movieScheduleId null
+      C --> UI: redirect:/booking?showId=...
+    else ok
+      C -> SS: findById(showId)
+      SS -> DB: SELECT show
+      DB --> SS: Show / null
+      SS --> C: Show / null
+
+      alt show null
+        C --> UI: redirect:/movies
+      else ok
+        C -> MS: findById(show.movieId)
+        MS -> DB: SELECT film
+        DB --> MS: Movie / null
+        MS --> C: Movie / null
+
+        alt movie null
+          C --> UI: redirect:/movies
+        else ok
+          C -> RDAO: findClientIdByAccountId(accountId)
+          RDAO -> DB: SELECT id_client FROM client WHERE id_account=?
+          DB --> RDAO: clientId / null
+          RDAO --> C: clientId / null
+
+          alt no client profile
+            C --> UI: redirect:/register
+          else client ok
+            C -> RDAO: findOccupiedSeatIdsByMovieSchedule(movieScheduleId)
+            RDAO -> DB: SELECT occupied seats
+            DB --> RDAO: occupiedIds
+            RDAO --> C: occupiedIds(set)
+
+            loop for each seatCode in uniqueSeats
+              C -> C: seatCodeToIdSeat(seatCode)
+              alt idSeat invalid
+                C -> C: skip
+              else valid
+                alt already occupied
+                  C -> C: taken=true; continue
+                else free
+                  C -> RDAO: save(Reservation(clientId, movieId, roomId=1, idSeat, today, movieScheduleId))
+                  RDAO -> DB: INSERT reservation
+                  DB --> RDAO: ok
+                  RDAO --> C: ok
+                  C -> C: savedSeats.add(seatCode)\noccupied.add(idSeat)
+                end
+              end
+            end
+
+            alt savedSeats empty
+              C --> UI: redirect:/booking?showId=...
+            else success
+              C --> UI: render booking_success.html\n(username, movie, showView, seats, taken)
+            end
+          end
+        end
+      end
+    end
+  end
+end
+@enduml

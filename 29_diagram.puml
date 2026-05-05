@@ -1,0 +1,24 @@
+@startuml
+title Activity - Manage Movies (Staff)
+
+start
+:Open Movies Management page;
+:View list of movies;
+
+if (Action?) then (Add)
+  :Open "New Movie" form;
+  :Fill movie fields (title, genre, duration, ...);
+  :Submit;
+  :Optional: trim imageUrl;
+  :Save movie in DB;
+  :Redirect to list;
+  stop
+else (Delete)
+  :Select movie;
+  :Submit delete;
+  :Delete movie in DB;
+  :Redirect to list;
+  stop
+endif
+
+@enduml

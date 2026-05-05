@@ -1,0 +1,29 @@
+@startuml
+title Sequence - Login (AuthController)
+
+actor User
+participant "Client UI" as UI
+participant "AuthController" as C
+participant "AccountService" as S
+database "DB" as DB
+
+User -> UI: fill username+password\nclick Login
+UI -> C: POST /login (username, password)
+C -> S: login(username, password)
+S -> DB: SELECT account WHERE username=? AND password=?
+DB --> S: Account / empty
+S --> C: Account / null
+
+alt user found
+  C -> UI: invalidate old session\ncreate new session\nsetAttribute("user", Account)
+  alt role ADMIN
+    C --> UI: redirect:/admin
+  else role EMPLOYEE
+    C --> UI: redirect:/staff
+  else role CLIENT
+    C --> UI: redirect:/account
+  end
+else invalid
+  C --> UI: redirect:/login?error
+end
+@enduml

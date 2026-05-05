@@ -1,0 +1,29 @@
+@startuml
+title Sequence - Account page (GET /account)
+
+actor Client
+participant "Client UI" as UI
+participant "AccountController" as C
+participant "ReservationService" as RS
+database "DB" as DB
+participant "HttpSession" as Session
+
+Client -> UI: open /account
+UI -> C: GET /account
+C -> Session: getAttribute("user")
+alt not logged in
+  C --> UI: redirect:/login
+else logged in
+  C -> RS: getActiveReservationsForUser(idAccount)
+  RS -> DB: SELECT active reservations for account
+  DB --> RS: list
+  RS --> C: list
+
+  C -> RS: getCanceledReservationsForUser(idAccount)
+  RS -> DB: SELECT canceled reservations for account
+  DB --> RS: list
+  RS --> C: list
+
+  C --> UI: render account.html\n(user, activeReservations, canceledReservations)
+end
+@enduml

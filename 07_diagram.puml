@@ -1,0 +1,29 @@
+@startuml
+title Sequence - Login
+
+actor User
+participant "Client UI" as UI
+participant "AuthController" as C
+participant "AuthService" as S
+participant "AccountDAO" as DAO
+database "DB" as DB
+
+User -> UI: fill(email, password)\nclick Login
+UI -> C: POST /login (email, password)
+C -> S: authenticate(email, password)
+S -> DAO: findByMailAndPassword(email, password)
+DAO -> DB: SELECT account WHERE mail=? AND password=?
+DB --> DAO: row / empty
+DAO --> S: Account / null
+
+alt success
+  S --> C: AuthResult(role, userId, name)
+  C --> UI: 200 OK + role
+  UI --> User: redirect to home/dashboard
+else failure
+  S --> C: null / error
+  C --> UI: 401 Unauthorized
+  UI --> User: show "Invalid credentials"
+end
+
+@enduml

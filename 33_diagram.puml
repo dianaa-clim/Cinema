@@ -1,0 +1,24 @@
+@startuml
+title Activity - Manage Shows (Staff)
+
+start
+:Open Shows Management page;
+:View list of shows;
+
+if (Action?) then (Add)
+  :Open "New Show" form;
+  :Load movies list (for dropdown);
+  :Fill show fields (movie, date, time, ...);
+  :Submit;
+  :Save show in DB;
+  :Redirect to list;
+  stop
+else (Delete)
+  :Select show;
+  :Submit delete;
+  :Delete show in DB;
+  :Redirect to list;
+  stop
+endif
+
+@enduml

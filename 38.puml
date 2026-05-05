@@ -1,0 +1,69 @@
+@startuml
+title Package Diagram - Server (Service/DAO)
+
+skinparam packageStyle rectangle
+
+package "org.example.server.service" {
+  [AccountService]
+  [MovieService]
+  [ShowService]
+  [ReservationService]
+  [ReviewService]
+  [ClientService]
+  [RoomService]
+  [FoodService]
+}
+
+package "org.example.server.dao" {
+  [AccountDAO]
+  [MovieDAO]
+  [ShowDAO]
+  [ReservationDAO]
+  [ReviewDAO]
+  [ClientDAO]
+  [RoomDAO]
+  [FoodDAO]
+}
+
+package "common" {
+  [Account]
+  [Movie]
+  [Show]
+  [Reservation]
+  [Review]
+  [Room]
+  [Food]
+}
+
+database "MySQL DB" as DB1
+
+' Service -> DAO
+[AccountService] ..> [AccountDAO]
+[MovieService] ..> [MovieDAO]
+[ShowService] ..> [ShowDAO]
+[ReservationService] ..> [ReservationDAO]
+[ReviewService] ..> [ReviewDAO]
+[ClientService] ..> [ClientDAO]
+[RoomService] ..> [RoomDAO]
+[FoodService] ..> [FoodDAO]
+
+' DAO -> DB
+[AccountDAO] ..> DB1
+[MovieDAO] ..> DB1
+[ShowDAO] ..> DB1
+[ReservationDAO] ..> DB1
+[ReviewDAO] ..> DB1
+[ClientDAO] ..> DB1
+[RoomDAO] ..> DB1
+[FoodDAO] ..> DB1
+
+' Uses common models
+[AccountService] ..> [Account]
+[MovieService] ..> [Movie]
+[ShowService] ..> [Show]
+[ReservationService] ..> [Reservation]
+[ReviewService] ..> [Review]
+[RoomService] ..> [Room]
+[FoodService] ..> [Food]
+
+@enduml

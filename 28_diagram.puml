@@ -1,0 +1,42 @@
+@startuml
+title Sequence - Staff Manage Movies (/staff/movies)
+
+actor Staff
+participant "Staff UI" as UI
+participant "StaffMoviesController" as C
+participant "MovieService" as S
+database "DB" as DB
+
+== List ==
+Staff -> UI: open /staff/movies
+UI -> C: GET /staff/movies
+C -> S: findAll()
+S -> DB: SELECT films
+DB --> S: List<Movie>
+S --> C: movies
+C --> UI: render staff/movies (movies)
+
+== Add (Form + Save) ==
+Staff -> UI: click Add New
+UI -> C: GET /staff/movies/new
+C --> UI: render staff/movie_new (empty Movie)
+
+Staff -> UI: fill movie fields\nclick Save
+UI -> C: POST /staff/movies/new (Movie)
+C -> C: trim imageUrl (optional)
+C -> S: addMovie(movie)
+S -> DB: INSERT film
+DB --> S: ok
+S --> C: ok
+C --> UI: redirect:/staff/movies
+
+== Delete ==
+Staff -> UI: click Delete
+UI -> C: POST /staff/movies/{id}/delete
+C -> S: deleteMovie(id)
+S -> DB: DELETE film WHERE id=?
+DB --> S: ok
+S --> C: ok
+C --> UI: redirect:/staff/movies
+
+@enduml

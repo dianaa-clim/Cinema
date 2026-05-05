@@ -1,0 +1,23 @@
+@startuml
+title Activity - Manage Food (Staff)
+
+start
+:Open Food Management page;
+:View list of food items;
+
+if (Action?) then (Add)
+  :Open "New Food" form;
+  :Fill name, description, price;
+  :Submit;
+  :Save item in DB;
+  :Redirect to list;
+  stop
+else (Delete)
+  :Select item;
+  :Submit delete;
+  :Delete item in DB;
+  :Redirect to list;
+  stop
+endif
+
+@enduml

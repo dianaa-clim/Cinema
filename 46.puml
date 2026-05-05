@@ -1,0 +1,22 @@
+@startuml
+title Activity - Cancel Reservation (AccountController)
+
+start
+:Click Cancel reservation;
+
+if (User logged in?) then (no)
+  :Redirect to /login;
+  stop
+endif
+
+:Get clientId by accountId;
+
+if (clientId exists?) then (no)
+  :Redirect to /account;
+  stop
+endif
+
+:Cancel reservation (set status canceled);
+:Redirect to /account;
+stop
+@enduml

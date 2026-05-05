@@ -1,0 +1,23 @@
+@startuml
+title Sequence - Create Employee (POST /admin/employees/create)
+
+actor Admin
+participant "Admin UI" as UI
+participant "AdminController" as C
+participant "AccountService" as AS
+database "DB" as DB
+participant "HttpSession" as Session
+
+Admin -> UI: fill username+password\nclick Create
+UI -> C: POST /admin/employees/create
+C -> Session: getAttribute("user")
+alt not admin
+  C --> UI: redirect:/login
+else admin ok
+  C -> AS: createEmployee(username, password)
+  AS -> DB: INSERT account(role='EMPLOYEE', username, password, ...)
+  DB --> AS: ok
+  AS --> C: ok
+  C --> UI: redirect:/admin?created
+end
+@enduml

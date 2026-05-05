@@ -1,0 +1,42 @@
+@startuml
+title Sequence - Movie details (MovieController)
+
+actor Client
+participant "Client UI" as UI
+participant "MovieController" as C
+participant "MovieService" as MS
+participant "ShowService" as SS
+participant "ReviewService" as RS
+database "DB" as DB
+participant "HttpSession" as Session
+
+Client -> UI: open /movies/{id}
+UI -> C: GET /movies/{id}
+
+C -> MS: findById(id)
+MS -> DB: SELECT film WHERE id_film=?
+DB --> MS: Movie / null
+MS --> C: Movie / null
+
+alt movie not found
+  C --> UI: redirect:/movies
+else found
+  C -> SS: findAll()
+  SS -> DB: SELECT shows
+  DB --> SS: List<Show>
+  SS --> C: List<Show> (filtered/grouped by date in controller)
+
+  C -> RS: getReviewsForFilm(id)
+  RS -> DB: SELECT reviews WHERE id_film=?
+  DB --> RS: List<Review>
+  RS --> C: list
+
+  C -> RS: getAverageRating(id)
+  RS -> DB: AVG(rating) WHERE id_film=?
+  DB --> RS: avg
+  RS --> C: avg
+
+  C -> Session: getAttribute("user")
+  C --> UI: render movie-details.html\n(movie, showsByDate, reviews, avgRating, canReview)
+end
+@enduml

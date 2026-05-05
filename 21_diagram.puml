@@ -1,0 +1,35 @@
+@startuml
+title Sequence - Admin Home (GET /admin)
+
+actor Admin
+participant "Admin UI" as UI
+participant "AdminController" as C
+participant "AccountService" as AS
+participant "ReservationService" as RS
+database "DB" as DB
+participant "HttpSession" as Session
+participant "CinemaStore" as Store
+
+Admin -> UI: open /admin
+UI -> C: GET /admin
+C -> Session: getAttribute("user")
+
+alt not admin
+  C --> UI: redirect:/login
+else admin ok
+  C -> AS: findAll()
+  AS -> DB: SELECT * FROM account
+  DB --> AS: users
+  AS --> C: users
+
+  C -> Store: MOVIES.size()
+  C -> Store: SHOWS.size()
+
+  C -> RS: countAll()
+  RS -> DB: SELECT COUNT(*) FROM reservation
+  DB --> RS: count
+  RS --> C: count
+
+  C --> UI: render admin/index.html\n(users, moviesCount, showsCount, reservationsCount)
+end
+@enduml

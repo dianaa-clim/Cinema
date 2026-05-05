@@ -1,0 +1,20 @@
+@startuml
+title Sequence - Add Review (ReviewController)
+
+actor Client
+participant "Client UI" as UI
+participant "ReviewController" as C
+participant "ReviewDAO/Service" as S
+database "DB" as DB
+
+Client -> UI: write review + rating\nclick Submit
+UI -> C: POST /reviews (filmId, text, rating)
+C -> S: addReview(clientId, filmId, text, rating)
+
+S -> DB: INSERT INTO review(id_client, id_film, text_review, rating, date)
+DB --> S: ok
+
+S --> C: success
+C --> UI: 201 Created
+UI --> Client: show success
+@enduml

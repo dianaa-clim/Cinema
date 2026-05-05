@@ -1,0 +1,17 @@
+@startuml
+title Component Diagram - Cinema App
+
+skinparam componentStyle rectangle
+
+component "Browser Client" as C1
+component "Web MVC Layer\n(Controllers + Views)" as C2
+component "Service Layer" as C3
+component "DAO Layer" as C4
+database "MySQL Database" as DB1
+
+C1 --> C2 : HTTP (GET/POST)
+C2 --> C3
+C3 --> C4
+C4 --> DB1 : JDBC
+
+@enduml

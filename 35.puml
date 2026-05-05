@@ -1,0 +1,60 @@
+@startuml
+title Package Diagram - Client (Web MVC Layer)
+skinparam packageStyle rectangle
+
+package "Controller (Spring MVC)\norg.example.web.Controller" as C {
+  class AuthController
+  class RegisterController
+  class HomeController
+  class MovieController
+  class BookingController
+  class AccountController
+  class ReviewController
+  class AdminController
+  class StaffMoviesController
+  class StaffRoomsController
+  class StaffShowsController
+  class StaffFoodController
+}
+
+package "View (Thymeleaf templates)\nresources/templates" as V {
+  class "login.html" as v_login
+  class "register.html" as v_reg
+  class "index.html" as v_index
+  class "movies.html" as v_movies
+  class "movie-details.html" as v_details
+  class "booking.html" as v_booking
+  class "booking_success.html" as v_booking_ok
+  class "account.html" as v_account
+  class "admin/index.html" as v_admin
+  class "staff/movies.html" as v_sm
+  class "staff/movie_new.html" as v_sm_new
+  class "staff/rooms.html" as v_sr
+  class "staff/room_new.html" as v_sr_new
+  class "staff/shows.html" as v_ss
+  class "staff/show_new.html" as v_ss_new
+  class "staff/food.html" as v_sf
+  class "staff/food_new.html" as v_sf_new
+}
+
+package "Model (domain)\ncommon" as M {
+  class Account
+  class Movie
+  class Show
+  class Reservation
+  class Review
+  class Room
+  class Food
+}
+
+package "Static assets\nresources/static" as S {
+  class "css/*" as css
+  class "js/*" as js
+  class "img/*" as img
+}
+
+C ..> V : returns view names
+C ..> M : puts objects in Model
+V ..> S : uses css/js/img
+
+@enduml

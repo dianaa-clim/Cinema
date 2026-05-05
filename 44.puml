@@ -1,0 +1,20 @@
+@startuml
+title Activity - View Movie Details (MovieController)
+
+start
+:Open /movies/{id};
+:Load movie by id;
+
+if (Movie exists?) then (no)
+  :Redirect to /movies;
+  stop
+endif
+
+:Load all shows;
+:Group shows by date;
+:Load reviews for film;
+:Load average rating;
+:Set canReview = (user in session?);
+:Render movie-details.html;
+stop
+@enduml

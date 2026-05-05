@@ -1,0 +1,17 @@
+@startuml
+title Activity - Admin Dashboard (AdminController)
+
+start
+:Open /admin;
+
+if (User is Admin?) then (no)
+  :Redirect to /login;
+  stop
+endif
+
+:Load all users;
+:Get moviesCount and showsCount (CinemaStore);
+:Count reservations;
+:Render admin/index.html;
+stop
+@enduml

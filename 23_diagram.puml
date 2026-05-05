@@ -1,0 +1,28 @@
+@startuml
+title Sequence - Delete user (POST /admin/users/{username}/delete)
+
+actor Admin
+participant "Admin UI" as UI
+participant "AdminController" as C
+participant "AccountService" as AS
+database "DB" as DB
+participant "HttpSession" as Session
+
+Admin -> UI: click Delete user
+UI -> C: POST /admin/users/{username}/delete
+C -> Session: getAttribute("user")
+
+alt not admin
+  C --> UI: redirect:/login
+else admin ok
+  alt admin tries self-delete
+    C --> UI: redirect:/admin?selfdelete
+  else ok
+    C -> AS: deleteByUsername(username)
+    AS -> DB: DELETE FROM account WHERE username=?
+    DB --> AS: ok
+    AS --> C: ok
+    C --> UI: redirect:/admin?deleted
+  end
+end
+@enduml

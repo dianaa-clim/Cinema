@@ -1,0 +1,50 @@
+@startuml
+title Sequence - Staff Manage Rooms (/staff/rooms)
+
+actor Staff
+participant "Staff UI" as UI
+participant "StaffRoomsController" as C
+participant "RoomService" as S
+database "DB" as DB
+
+== List ==
+Staff -> UI: open /staff/rooms
+UI -> C: GET /staff/rooms
+C -> S: findAll()
+S -> DB: SELECT rooms
+DB --> S: List<Room>
+S --> C: rooms
+C --> UI: render staff/rooms (rooms)
+
+== Add (Form + Save) ==
+Staff -> UI: click Add New
+UI -> C: GET /staff/rooms/new
+C --> UI: render staff/room_new (empty Room)
+
+Staff -> UI: fill room fields\nclick Save
+UI -> C: POST /staff/rooms/new (Room)
+C -> S: addRoom(room)
+S -> DB: INSERT room
+DB --> S: ok
+S --> C: ok
+C --> UI: redirect:/staff/rooms
+
+== Delete (with canDelete) ==
+Staff -> UI: click Delete room
+UI -> C: POST /staff/rooms/{id}/delete
+C -> S: canDelete(id)
+S -> DB: check constraints (e.g., existing shows)
+DB --> S: true/false
+S --> C: result
+
+alt can delete
+  C -> S: deleteRoom(id)
+  S -> DB: DELETE room WHERE id=?
+  DB --> S: ok
+  S --> C: ok
+  C --> UI: redirect:/staff/rooms
+else cannot delete
+  C --> UI: redirect:/staff/rooms
+end
+
+@enduml

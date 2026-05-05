@@ -1,0 +1,86 @@
+@startuml
+left to right direction
+skinparam packageStyle rectangle
+
+actor Client
+actor "Staff (Employee)" as Staff
+actor Admin
+
+rectangle "Cinema Web App" {
+
+  (Register) as UC_Register
+  (Login) as UC_Login
+  (Logout) as UC_Logout
+
+  (Browse Movies) as UC_Browse
+  (Search Movie) as UC_Search
+  (View Movie Details) as UC_Details
+  (Book Seats) as UC_Book
+  (View Bookings) as UC_ViewBookings
+  (Review Movie) as UC_Review
+  (View Food & Drinks) as UC_Food
+
+  (Manage Movies) as UC_ManageMovies
+  (Add Movie) as UC_AddMovie
+  (Delete Movie) as UC_DeleteMovie
+
+  (Manage Rooms) as UC_ManageRooms
+  (Add Room) as UC_AddRoom
+  (Delete Room) as UC_DeleteRoom
+
+  (Manage Shows) as UC_ManageShows
+  (Add Show) as UC_AddShow
+  (Delete Show) as UC_DeleteShow
+
+  (Manage Food) as UC_ManageFood
+  (Add Food) as UC_AddFood
+  (Delete Food) as UC_DeleteFood
+
+  (View Statistics) as UC_Stats
+  (Manage Employees) as UC_ManageEmployees
+  (Create Employee Account) as UC_CreateEmp
+  (Manage Accounts) as UC_ManageAccounts
+  (Delete Accounts) as UC_DeleteAccounts
+}
+
+' Client links
+Client --> UC_Register
+Client --> UC_Login
+Client --> UC_Logout
+Client --> UC_Browse
+Client --> UC_Search
+Client --> UC_Details
+Client --> UC_Book
+Client --> UC_ViewBookings
+Client --> UC_Review
+Client --> UC_Food
+
+' Staff links
+Staff --> UC_ManageMovies
+Staff --> UC_ManageRooms
+Staff --> UC_ManageShows
+Staff --> UC_ManageFood
+Staff --> UC_Logout
+
+' Admin links
+Admin --> UC_Stats
+Admin --> UC_ManageEmployees
+Admin --> UC_ManageAccounts
+
+' include relations (optional)
+UC_ManageMovies .> UC_AddMovie : <<include>>
+UC_ManageMovies .> UC_DeleteMovie : <<include>>
+
+UC_ManageRooms .> UC_AddRoom : <<include>>
+UC_ManageRooms .> UC_DeleteRoom : <<include>>
+
+UC_ManageShows .> UC_AddShow : <<include>>
+UC_ManageShows .> UC_DeleteShow : <<include>>
+
+UC_ManageFood .> UC_AddFood : <<include>>
+UC_ManageFood .> UC_DeleteFood : <<include>>
+
+UC_ManageEmployees .> UC_CreateEmp : <<include>>
+UC_ManageAccounts .> UC_DeleteAccounts : <<include>>
+
+@enduml

@@ -1,0 +1,18 @@
+@startuml
+title Sequence - Browse/Search Movies (MovieController)
+
+actor Client
+participant "Client UI" as UI
+participant "MovieController" as C
+participant "MovieDAO/Service" as S
+database "DB" as DB
+
+Client -> UI: open Movies / type query
+UI -> C: GET /movies?query=...
+C -> S: findMovies(query)
+S -> DB: SELECT * FROM film WHERE title LIKE ? (etc.)
+DB --> S: list<Film>
+S --> C: list<Film>
+C --> UI: 200 OK (movies)
+UI --> Client: render list
+@enduml

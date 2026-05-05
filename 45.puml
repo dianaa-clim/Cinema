@@ -1,0 +1,16 @@
+@startuml
+title Activity - View Account (AccountController)
+
+start
+:Open /account;
+
+if (User logged in?) then (no)
+  :Redirect to /login;
+  stop
+endif
+
+:Load active reservations for user;
+:Load canceled reservations for user;
+:Render account.html;
+stop
+@enduml

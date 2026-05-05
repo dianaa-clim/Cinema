@@ -1,0 +1,100 @@
+@startuml
+title Class Diagram - Server (Services/DAOs)
+skinparam classAttributeIconSize 0
+
+class AccountService {
+  +login(username, password) : Account
+  +register(username, password) : void
+  +findAll() : List<Account>
+  +createEmployee(username, password) : void
+  +deleteByUsername(username) : void
+}
+
+class MovieService {
+  +findAll() : List<Movie>
+  +findById(id) : Movie
+  +findFiltered(search, genre) : List<Movie>
+  +getAllGenres() : List<String>
+  +addMovie(movie) : void
+  +deleteMovie(id) : void
+}
+
+class ShowService {
+  +findAll() : List<Show>
+  +findById(idShow) : Show
+  +addShow(show) : void
+  +deleteShow(idShow) : void
+}
+
+class ReservationService {
+  +getActiveReservationsForUser(idAccount) : List<Reservation>
+  +getCanceledReservationsForUser(idAccount) : List<Reservation>
+  +getClientIdByAccountId(idAccount) : Integer
+  +cancelReservation(idReservation, idClient) : void
+  +countAll() : int
+}
+
+class ReviewService {
+  +getReviewsForFilm(idFilm) : List<Review>
+  +getAverageRating(idFilm) : double
+  +addOrUpdateReview(idClient, idFilm, rating, text) : void
+}
+
+class ClientService {
+  +getClientIdByAccountId(idAccount) : int
+}
+
+class RoomService {
+  +findAll() : List<Room>
+  +addRoom(room) : void
+  +canDelete(idRoom) : boolean
+  +deleteRoom(idRoom) : void
+}
+
+class FoodService {
+  +getAllFood() : List<Food>
+  +addFood(food) : void
+  +deleteFood(idFood) : void
+}
+
+class ReservationDAO {
+  +findMovieScheduleIdForShow(movieId, date, time) : Integer
+  +findOccupiedSeatIdsByMovieSchedule(scheduleId) : List<Integer>
+  +findClientIdByAccountId(accountId) : Integer
+  +save(reservation) : void
+}
+
+class AccountDAO
+class MovieDAO
+class ShowDAO
+class ReviewDAO
+class ClientDAO
+class RoomDAO
+class FoodDAO
+
+class Account
+class Movie
+class Show
+class Reservation
+class Review
+class Room
+class Food
+
+AccountService --> AccountDAO
+MovieService --> MovieDAO
+ShowService --> ShowDAO
+ReservationService --> ReservationDAO
+ReviewService --> ReviewDAO
+ClientService --> ClientDAO
+RoomService --> RoomDAO
+FoodService --> FoodDAO
+
+ReservationDAO ..> Reservation
+ReviewService ..> Review
+MovieService ..> Movie
+ShowService ..> Show
+AccountService ..> Account
+RoomService ..> Room
+FoodService ..> Food
+
+@enduml

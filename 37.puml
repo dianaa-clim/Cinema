@@ -1,0 +1,19 @@
+@startuml
+title Deployment Diagram - Cinema App
+
+node "Client Device" as Client {
+  artifact "Web Browser"
+}
+
+node "Application Server" as App {
+  artifact "CinemaApplication (Spring Boot)\nJVM"
+}
+
+node "Database Server" as DbNode {
+  database "MySQL CinemaDB"
+}
+
+Client --> App : HTTP/HTTPS
+App --> DbNode : JDBC
+
+@enduml

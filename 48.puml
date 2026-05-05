@@ -1,0 +1,16 @@
+@startuml
+title Activity - Create Employee (AdminController)
+
+start
+:Fill employee username + password;
+:Submit create;
+
+if (User is Admin?) then (no)
+  :Redirect to /login;
+  stop
+endif
+
+:Create employee account;
+:Redirect to /admin?created;
+stop
+@enduml

@@ -1,0 +1,9 @@
+@startuml
+title Activity - Logout (AuthController)
+
+start
+:Click Logout;
+:Invalidate session;
+:Redirect to /login?logout;
+stop
+@enduml

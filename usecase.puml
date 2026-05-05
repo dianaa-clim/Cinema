@@ -1,0 +1,85 @@
+@startuml
+left to right direction
+skinparam packageStyle rectangle
+
+actor Client
+actor "Staff (Employee)" as Staff
+actor Admin
+
+rectangle "Cinema Web App" {
+
+  (Login) as UC_Login
+  (Logout) as UC_Logout
+  (Register) as UC_Register
+
+  (Browse Home) as UC_Home
+  (Browse/Filter Movies) as UC_Movies
+  (View Movie Details - Shows and Reviews) as UC_Details
+  (Book Seats) as UC_Book
+  (View Account - Reservations) as UC_Account
+  (Cancel Reservation) as UC_Cancel
+  (Post Review) as UC_Review
+
+  (Manage Movies) as UC_SMovies
+  (Add Movie) as UC_AddMovie
+  (Delete Movie) as UC_DelMovie
+
+  (Manage Rooms) as UC_SRooms
+  (Add Room) as UC_AddRoom
+  (Delete Room) as UC_DelRoom
+  (Check Room canDelete) as UC_CanDelete
+
+  (Manage Shows) as UC_SShows
+  (Add Show) as UC_AddShow
+  (Delete Show) as UC_DelShow
+
+  (Manage Food) as UC_SFood
+  (Add Food) as UC_AddFood
+  (Delete Food) as UC_DelFood
+
+  (Admin Dashboard - Users and Statistics) as UC_AdminHome
+  (Create Employee Account) as UC_CreateEmp
+  (Delete User Account) as UC_DeleteUser
+}
+
+Client --> UC_Register
+Client --> UC_Login
+Client --> UC_Logout
+Client --> UC_Home
+Client --> UC_Movies
+Client --> UC_Details
+Client --> UC_Book
+Client --> UC_Account
+Client --> UC_Cancel
+Client --> UC_Review
+
+Staff --> UC_Login
+Staff --> UC_Logout
+Staff --> UC_SMovies
+Staff --> UC_SRooms
+Staff --> UC_SShows
+Staff --> UC_SFood
+
+Admin --> UC_Login
+Admin --> UC_Logout
+Admin --> UC_AdminHome
+Admin --> UC_CreateEmp
+Admin --> UC_DeleteUser
+
+UC_Account .> UC_Cancel : <<include>>
+UC_Details .> UC_Review : <<extend>>
+
+UC_SMovies .> UC_AddMovie : <<include>>
+UC_SMovies .> UC_DelMovie : <<include>>
+
+UC_SRooms .> UC_AddRoom : <<include>>
+UC_SRooms .> UC_DelRoom : <<include>>
+UC_DelRoom .> UC_CanDelete : <<include>>
+
+UC_SShows .> UC_AddShow : <<include>>
+UC_SShows .> UC_DelShow : <<include>>
+
+UC_SFood .> UC_AddFood : <<include>>
+UC_SFood .> UC_DelFood : <<include>>
+
+@enduml

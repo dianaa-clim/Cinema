@@ -1,0 +1,41 @@
+@startuml
+title Sequence - Staff Manage Food (/staff/food)
+
+actor Staff
+participant "Staff UI" as UI
+participant "StaffFoodController" as C
+participant "FoodService" as S
+database "DB" as DB
+
+== List ==
+Staff -> UI: open /staff/food
+UI -> C: GET /staff/food
+C -> S: getAllFood()
+S -> DB: SELECT food items
+DB --> S: List<Food>
+S --> C: items
+C --> UI: render staff/food (items)
+
+== Add (Form + Save) ==
+Staff -> UI: click Add New
+UI -> C: GET /staff/food/new
+C --> UI: render staff/food_new (empty Food)
+
+Staff -> UI: fill(name, description, price)\nclick Save
+UI -> C: POST /staff/food/new (name, description, price)
+C -> S: addFood(food)
+S -> DB: INSERT food
+DB --> S: ok
+S --> C: ok
+C --> UI: redirect:/staff/food
+
+== Delete ==
+Staff -> UI: click Delete on item
+UI -> C: POST /staff/food/{id}/delete
+C -> S: deleteFood(id)
+S -> DB: DELETE food WHERE id=?
+DB --> S: ok
+S --> C: ok
+C --> UI: redirect:/staff/food
+
+@enduml

@@ -1,0 +1,28 @@
+@startuml
+title Sequence - Book Seats (BookingController) - no payment
+
+actor Client
+participant "Client UI" as UI
+participant "BookingController" as C
+participant "BookingService/DAO" as S
+database "DB" as DB
+
+Client -> UI: select show + seat\nclick Reserve
+UI -> C: POST /booking (showId, seatNo)
+C -> S: createReservation(accountId, showId, seatNo)
+
+S -> DB: (1) check seat availability (logic in app)
+DB --> S: ok/not ok
+
+alt available
+  S -> DB: INSERT INTO reservation(..., id_movie_schedule/showId, id_seat=seatNo, status='ACTIVE')
+  DB --> S: id_reservation
+  S --> C: id_reservation
+  C --> UI: 201 Created
+  UI --> Client: show confirmation
+else not available
+  S --> C: conflict
+  C --> UI: 409 Conflict
+  UI --> Client: show "Seat not available"
+end
+@enduml

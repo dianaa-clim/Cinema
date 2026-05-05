@@ -1,0 +1,27 @@
+@startuml
+title Activity - Book Seats
+
+start
+:User opens Movie Details;
+:Select show (date/time);
+:Choose seats;
+:Click "Reserve";
+
+if (User logged in?) then (yes)
+  :Send reservation request;
+  if (Seats available?) then (yes)
+    :Create reservation in DB;
+    :Mark seats as reserved;
+    :Show confirmation + reservation id;
+    stop
+  else (no)
+    :Show message "Seats not available";
+    :User reselects seats;
+    stop
+  endif
+else (no)
+  :Redirect to Login;
+  stop
+endif
+
+@enduml

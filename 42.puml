@@ -1,0 +1,12 @@
+@startuml
+title Activity - Browse Home (HomeController)
+
+start
+:Open / (Home);
+:Load all movies;
+:Compute now playing;
+:Compute upcoming;
+:Select featured movie;
+:Render index.html;
+stop
+@enduml

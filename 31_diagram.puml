@@ -1,0 +1,27 @@
+@startuml
+title Activity - Manage Rooms (Staff)
+
+start
+:Open Rooms Management page;
+:View list of rooms;
+
+if (Action?) then (Add)
+  :Open "New Room" form;
+  :Fill room fields;
+  :Submit;
+  :Save room in DB;
+  :Redirect to list;
+  stop
+else (Delete)
+  :Select room;
+  :Submit delete;
+  if (Room can be deleted?) then (yes)
+    :Delete room in DB;
+  else (no)
+    :Keep room (blocked by constraints);
+  endif
+  :Redirect to list;
+  stop
+endif
+
+@enduml

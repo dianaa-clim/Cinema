@@ -1,0 +1,39 @@
+@startuml
+title Sequence - Book Seats
+
+actor Client
+participant "Client UI" as UI
+participant "ReservationController" as C
+participant "ReservationService" as S
+participant "ReservationDAO" as RDAO
+participant "SeatDAO" as SDAO
+database "DB" as DB
+
+Client -> UI: select show + seats\nclick Reserve
+UI -> C: POST /reservations\n(showId, seatIds)
+C -> S: createReservation(userId, showId, seatIds)
+
+S -> SDAO: areSeatsAvailable(showId, seatIds)
+SDAO -> DB: SELECT seats status FOR showId AND seatIds
+DB --> SDAO: seat states
+SDAO --> S: available / not available
+
+alt seats available
+  S -> RDAO: insertReservation(userId, showId, ...)
+  RDAO -> DB: INSERT reservation
+  DB --> RDAO: reservationId
+
+  S -> SDAO: reserveSeats(showId, seatIds, reservationId)
+  SDAO -> DB: UPDATE seats SET reserved=1, reservationId=...
+  DB --> SDAO: ok
+
+  S --> C: reservationId
+  C --> UI: 201 Created + reservationId
+  UI --> Client: show confirmation
+else seats not available
+  S --> C: error "not available"
+  C --> UI: 409 Conflict
+  UI --> Client: show "Seats not available"
+end
+
+@enduml

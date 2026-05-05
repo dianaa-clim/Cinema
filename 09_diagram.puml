@@ -1,0 +1,23 @@
+@startuml
+title Sequence - Register (RegisterController)
+
+actor Client
+participant "Client UI" as UI
+participant "RegisterController" as C
+participant "AccountDAO/Service" as S
+database "DB" as DB
+
+Client -> UI: fill form\nclick Register
+UI -> C: POST /register (name, username, phone, password)
+C -> S: createClientAccount(...)
+
+S -> DB: INSERT INTO account(role='CLIENT', name, username, phone_number, password)
+DB --> S: id_account
+
+S -> DB: INSERT INTO client(id_account) VALUES(id_account)
+DB --> S: ok
+
+S --> C: success
+C --> UI: 201 Created
+UI --> Client: redirect to Login
+@enduml

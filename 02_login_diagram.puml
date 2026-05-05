@@ -1,0 +1,24 @@
+@startuml
+title Activity - Login
+
+start
+:User opens Login page;
+:Enter email + password;
+:Click "Login";
+
+if (Input valid?) then (yes)
+  :Send login request to server;
+  if (Credentials correct?) then (yes)
+    :Create session / return user role;
+    :Redirect to Home/Dashboard;
+    stop
+  else (no)
+    :Show error "Invalid credentials";
+    stop
+  endif
+else (no)
+  :Show validation errors;
+  stop
+endif
+
+@enduml

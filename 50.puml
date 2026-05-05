@@ -1,0 +1,143 @@
+@startuml
+title Class Diagram - Client (Web MVC Layer)
+skinparam classAttributeIconSize 0
+skinparam linetype ortho
+
+' ===== Controllers =====
+class AuthController {
+  +loginPage() : String
+  +login(username, password, request) : String
+  +logout(session) : String
+}
+
+class RegisterController {
+  +registerForm() : String
+  +register(username, password, confirmPassword, model) : String
+}
+
+class HomeController {
+  +home(model) : String
+}
+
+class MovieController {
+  +movies(date, search, genre, model) : String
+  +movieDetails(id, model, session) : String
+}
+
+class BookingController {
+  +booking(showId, session, model) : String
+  +confirm(showId, movieScheduleId, seats, session, model) : String
+}
+
+class AccountController {
+  +account(session, model) : String
+  +cancelReservation(reservationId, session) : String
+}
+
+class ReviewController {
+  +postReview(idFilm, rating, textReview, session, request) : String
+}
+
+class AdminController {
+  +adminHome(session, model) : String
+  +createEmployee(username, password, session) : String
+  +deleteUser(username, session) : String
+}
+
+class StaffMoviesController {
+  +staffMovies(model) : String
+  +newMovieForm(model) : String
+  +saveMovie(movie) : String
+  +deleteMovie(id) : String
+}
+
+class StaffRoomsController {
+  +rooms(model) : String
+  +newRoom(model) : String
+  +saveRoom(room) : String
+  +deleteRoom(id) : String
+}
+
+class StaffShowsController {
+  +shows(model) : String
+  +newShowForm(model) : String
+  +saveShow(show) : String
+  +deleteShow(id) : String
+}
+
+class StaffFoodController {
+  +manageFood(model) : String
+  +newFoodForm(model) : String
+  +addFood(name, description, price) : String
+  +deleteFood(id) : String
+}
+
+' ===== Services used by controllers =====
+class AccountService
+class MovieService
+class ShowService
+class ReservationService
+class ReviewService
+class ClientService
+class RoomService
+class FoodService
+class ReservationDAO
+
+' ===== Domain models (common) =====
+class Account
+class Movie
+class Show
+class Reservation
+class Review
+class Room
+class Food
+
+' ===== Dependencies (Controllers -> Services/DAO) =====
+AuthController --> AccountService
+RegisterController --> AccountService
+
+HomeController --> MovieService
+
+MovieController --> MovieService
+MovieController --> ShowService
+MovieController --> ReviewService
+
+BookingController --> ShowService
+BookingController --> MovieService
+BookingController --> ReservationDAO
+
+AccountController --> ReservationService
+
+ReviewController --> ReviewService
+ReviewController --> ClientService
+
+AdminController --> AccountService
+AdminController --> ReservationService
+
+StaffMoviesController --> MovieService
+StaffRoomsController --> RoomService
+StaffShowsController --> ShowService
+StaffShowsController --> MovieService
+StaffFoodController --> FoodService
+
+' ===== Uses domain models =====
+MovieController ..> Movie
+MovieController ..> Show
+MovieController ..> Review
+
+BookingController ..> Reservation
+BookingController ..> Movie
+BookingController ..> Show
+
+AccountController ..> Account
+AccountController ..> Reservation
+
+ReviewController ..> Review
+AdminController ..> Account
+
+StaffMoviesController ..> Movie
+StaffRoomsController ..> Room
+StaffShowsController ..> Show
+StaffFoodController ..> Food
+
+@enduml

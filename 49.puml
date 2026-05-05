@@ -1,0 +1,20 @@
+@startuml
+title Activity - Delete User (AdminController)
+
+start
+:Click Delete on user;
+
+if (User is Admin?) then (no)
+  :Redirect to /login;
+  stop
+endif
+
+if (Target username == admin username?) then (yes)
+  :Redirect to /admin?selfdelete;
+  stop
+endif
+
+:Delete user account by username;
+:Redirect to /admin?deleted;
+stop
+@enduml

@@ -1,0 +1,117 @@
+@startuml
+title ERD - Cinema DB
+hide circle
+skinparam linetype ortho
+
+entity "account" as account {
+  * id_account : int <<PK>>
+  --
+  role : varchar(20)
+  name : varchar(100)
+  username : varchar(255) <<UQ>>
+  phone_number : varchar(20)
+  password : varchar(255)
+}
+
+entity "client" as client {
+  * id_client : int <<PK>>
+  --
+  id_account : int <<FK>>
+}
+
+entity "employee" as employee {
+  * id_employee : int <<PK>>
+  --
+  id_account : int <<FK>>
+}
+
+entity "film" as film {
+  * id_film : int <<PK>>
+  --
+  title : varchar(100)
+  duration : int
+  genre : varchar(50)
+  description : text
+  rating : decimal(3,1)
+  base_price : decimal(6,2)
+  image_url : varchar(500)
+  run_from : date
+  run_to : date
+  premiere_date : date
+}
+
+entity "cinema_room" as room {
+  * id_cinema_room : int <<PK>>
+  --
+  name : varchar(50)
+  seats : int
+}
+
+entity "movie_schedule" as ms {
+  * id_movie_schedule : int <<PK>>
+  --
+  id_film : int <<FK>>
+  id_cinema_room : int <<FK>>
+  start_time : datetime
+  price : float
+}
+
+entity "showtime" as showtime {
+  * id_show : int <<PK>>
+  --
+  id_film : int <<FK>>
+  show_date : date
+  show_time : time
+  id_cinema_room : int <<FK>>
+}
+
+entity "reservation" as reservation {
+  * id_reservation : int <<PK>>
+  --
+  id_account : int <<FK -> client.id_client>>  'asa apare in schema ta
+  id_film : int <<FK>>
+  id_cinema_room : int <<FK>>
+  id_seat : int
+  date_reservation : date
+  price_reservation : float
+  id_movie_schedule : int <<FK>>
+  status : varchar(20)
+}
+
+entity "review" as review {
+  * id_review : int <<PK>>
+  --
+  id_client : int <<FK>>
+  id_film : int <<FK>>
+  text_review : text
+  rating : int  'check 1..5
+  date : date
+}
+
+entity "food" as food {
+  * id_food : int <<PK>>
+  --
+  name : varchar(100)
+  description : varchar(100)
+  price : decimal(6,2)
+}
+
+' --- Relations ---
+account ||--o| client : "1 account -> 0..1 client"
+account ||--o| employee : "1 account -> 0..1 employee"
+
+film ||--o{ ms
+room ||--o{ ms
+
+film ||--o{ showtime
+room ||--o{ showtime
+
+client ||--o{ review
+film   ||--o{ review
+
+film ||--o{ reservation
+room ||--o{ reservation
+ms   ||--o{ reservation
+client ||--o{ reservation
+
+@enduml

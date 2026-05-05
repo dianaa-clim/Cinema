@@ -1,0 +1,33 @@
+@startuml
+title Sequence - Cancel reservation (POST /account/reservations/{id}/cancel)
+
+actor Client
+participant "Client UI" as UI
+participant "AccountController" as C
+participant "ReservationService" as RS
+database "DB" as DB
+participant "HttpSession" as Session
+
+Client -> UI: click Cancel reservation
+UI -> C: POST /account/reservations/{id}/cancel
+
+C -> Session: getAttribute("user")
+alt not logged in
+  C --> UI: redirect:/login
+else logged in
+  C -> RS: getClientIdByAccountId(idAccount)
+  RS -> DB: SELECT id_client WHERE id_account=?
+  DB --> RS: clientId / null
+  RS --> C: clientId / null
+
+  alt clientId null
+    C --> UI: redirect:/account
+  else ok
+    C -> RS: cancelReservation(reservationId, clientId)
+    RS -> DB: UPDATE reservation SET status='CANCELED' WHERE id_reservation=? AND id_client=?
+    DB --> RS: ok
+    RS --> C: ok
+    C --> UI: redirect:/account
+  end
+end
+@enduml

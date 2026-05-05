@@ -20,14 +20,9 @@ public class DatabaseConnection {
         }
 
         return DriverManager.getConnection(
-                "jdbc:mysql://localhost:3306/cinema?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC",
-                "student",
-                "student"
+                "url", "username", "password"
 
         );
     }
 }
 
-//                "jdbc:mysql://localhost:3306/cinema?useSSL=false&serverTimezone=UTC",
-//                "root",
-//                "Diana*1234"

@@ -1,0 +1,17 @@
+@startuml
+title Activity - Post Review
+
+start
+:User writes rating + text;
+:Submit review;
+
+if (Logged in?) then (no)
+  :Redirect to /login;
+  stop
+endif
+
+:Get clientId by accountId;
+:Insert or update review in DB;
+:Redirect back to movie details (Referer);
+stop
+@enduml
